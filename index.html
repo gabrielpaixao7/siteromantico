@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Idiqlat:wght@200;300;400&display=swap" rel="stylesheet">
+
+
+    <title>G.P 💖 P.S </title>
+<div class="container">
+  <div class="heart2"></div>
+
+  <div class="titulo">Para o amor da minha vida!</div>
+  <h3>
+    <img class="calendario" src="img/calendario.png" alt="calendario">
+    Juntos desde 20 de outubro de 2025
+  </h3>
+
+  <div class="painel">
+    <div class="bloco"><div class="numero" id="anos">0</div><div class="label">ANOS</div></div>
+    <div class="bloco"><div class="numero" id="meses">0</div><div class="label">MESES</div></div>
+    <div class="bloco"><div class="numero" id="dias">0</div><div class="label">DIAS</div></div>
+    <div class="bloco"><div class="numero" id="horas">0</div><div class="label">HORAS</div></div>
+    <div class="bloco"><div class="numero" id="minutos">0</div><div class="label">MIN</div></div>
+    <div class="bloco"><div class="numero" id="segundos">0</div><div class="label">SEG</div></div>
+  </div>
+
+  <div class="container2">
+    <div class="info-container">
+      <h2>🎵 Nossa Música</h2>
+      <p>Essa música é muito especial para nós, onde faz lembrarmos um do outro</p>
+      <button id="btnMusica">Toque para descobrir 💖</button>
+    </div>
+
+    <div id="player" style="display:none;">
+      <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/0ZPquQV2aKmDfwPjvMdvRp?utm_source=generator"
+        width="400px" 
+        height="250" 
+        frameborder="0" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <img class="coracion" src="img/coracion.png" alt="coração">
+
+  <div class="historia">
+    <h2>4 meses :D</h2>
+    <p>Feliz 4 mesees meu bem!! Eu tinha que fazer algo mais bonitinho, do que aquele kitkat kk, fiz esse pequeno site com a ajudinha do meu amigo GPT para algumas coisas claro kkk, mas eu vim aqui te dizer que eu te amo muito!! e que você é uma pessoa muito importante que entrou na minha vida, vooou continuar falando essas mesmas palavras para ti em toda minha vida, não tenho um texto bolado ou algo do tipo então o que eu disse e disser é de coração. Como eu sempre te digo eu adoro nossas pirraças e brincadeiras pois isso faz se nós, todas nossas conversas o dia todo atee a madrugrada, quero que vc me fale cada coisa que se sentir incomodada ou qualquer atitude minha que não foi do seu agrado. Peço desculpas por qualquer brincadeira minha que não foi de seu agrado e muito obrigado beem, vou finalizando aqui pois você já estar curiosas para saber o que é. EU TE AMOOO MINHA MULHER💖. Que Deus abençõe nosso relacionamento sempre!!</p>
+  </div>
+
+  <img class="coracion" src="img/coracion.png" alt="coração">
+
+  <h1>Nossos momentos</h1>
+  <p>Momentos que guardamos no coração</p>
+  <div class="carousel-wrapper">
+  <div class="carousel">
+    <button class="prev">⟨</button>
+
+    <div class="carousel-track-container">
+      <ul class="carousel-track">
+        <li class="carousel-slide current-slide"><img src="img/ps1 (1).jpeg" alt="Foto 1"></li>
+        <li class="carousel-slide"><img src="img/ps2.jpeg" alt="Foto 2"></li>
+        <li class="carousel-slide"><img src="img/ps3.jpeg" alt="Foto 3"></li>
+        <li class="carousel-slide"><img src="img/ps4.jpeg" alt="Foto 4"></li>
+        <li class="carousel-slide"><img src="img/ps5.jpeg" alt="Foto 5"></li>
+      </ul>
+    </div>
+
+    <button class="next">⟩</button>
+
+    <div class="carousel-indicators">
+      <!-- Indicadores gerados pelo JS -->
+    </div>
+
+    <div class="carousel-counter">
+      1 / 5
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+
+</div>
+
+
+
+
+    <script>
+
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const prevButton = document.querySelector('.prev');
+const nextButton = document.querySelector('.next');
+const indicatorsContainer = document.querySelector('.carousel-indicators');
+const counter = document.querySelector('.carousel-counter');
+
+let currentIndex = 0;
+
+// Cria os indicadores dinamicamente
+slides.forEach((slide, index) => {
+  const button = document.createElement('button');
+  button.innerHTML = index + 1; // seta o número dentro da bolinha
+  if (index === 0) button.classList.add('active');
+  button.addEventListener('click', () => moveToSlide(index));
+  indicatorsContainer.appendChild(button);
+});
+
+const indicators = Array.from(indicatorsContainer.children);
+
+function moveToSlide(index) {
+  const slideWidth = slides[0].getBoundingClientRect().width;
+  track.style.transform = `translateX(-${slideWidth * index}px)`;
+  currentIndex = index;
+
+  // Atualiza indicadores
+  indicators.forEach((btn, i) => btn.classList.toggle('active', i === index));
+
+  // Atualiza contador
+  counter.textContent = `${index + 1} / ${slides.length}`;
+}
+
+// Botões
+nextButton.addEventListener('click', () => {
+  let nextIndex = (currentIndex + 1) % slides.length;
+  moveToSlide(nextIndex);
+});
+
+prevButton.addEventListener('click', () => {
+  let prevIndex = (currentIndex - 1 + slides.length) % slides.length;
+  moveToSlide(prevIndex);
+});
+
+
+
+//PLAYER DE MUSICA DO SPOTIFY
+ const btn = document.getElementById("btnMusica");
+ const player = document.getElementById("player");
+
+  btn.addEventListener("click", () => {
+  player.style.display = "block"; // mostra o player
+  btn.style.display = "none";     // esconde o botão
+});
+
+
+
+
+//CALENDARIO DO TEMPO DE NAOMORO
+  const dataInicio = new Date("2025-10-20T00:00:00");
+
+  function atualizarContador() {
+    const agora = new Date();
+
+    let anos = agora.getFullYear() - dataInicio.getFullYear();
+    let meses = agora.getMonth() - dataInicio.getMonth();
+    let dias = agora.getDate() - dataInicio.getDate();
+    let horas = agora.getHours() - dataInicio.getHours();
+    let minutos = agora.getMinutes() - dataInicio.getMinutes();
+    let segundos = agora.getSeconds() - dataInicio.getSeconds();
+
+    if (segundos < 0) {
+      segundos += 60;
+      minutos--;
+    }
+
+    if (minutos < 0) {
+      minutos += 60;
+      horas--;
+    }
+
+    if (horas < 0) {
+      horas += 24;
+      dias--;
+    }
+
+    if (dias < 0) {
+      const ultimoMes = new Date(agora.getFullYear(), agora.getMonth(), 0);
+      dias += ultimoMes.getDate();
+      meses--;
+    }
+
+    if (meses < 0) {
+      meses += 12;
+      anos--;
+    }
+
+    document.getElementById("anos").textContent = anos;
+    document.getElementById("meses").textContent = meses;
+    document.getElementById("dias").textContent = dias;
+    document.getElementById("horas").textContent = horas;
+    document.getElementById("minutos").textContent = minutos;
+    document.getElementById("segundos").textContent = segundos;
+  }
+
+  setInterval(atualizarContador, 1000);
+  atualizarContador();
+
+/* Criar corações aleatórios */
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(criarCoracao, 400);
+</script>
+
+</body>
+</html>

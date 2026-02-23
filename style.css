@@ -1,0 +1,278 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #730f8b;  
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  color: white;
+}
+
+/* Imagens do site */
+.coracion {
+  max-width: 90%;
+  height: auto;
+  margin: 20px 0;
+}
+
+/* Container geral */
+.container {
+  padding: 10px;
+}
+
+/* Título principal */
+.titulo {
+  font-family: "Idiqlat", serif;
+  font-weight: 200;
+  font-size: 8vw; /* tamanho responsivo */
+  margin: 30px 0;
+  text-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* Subtítulo com calendário */
+h3 {
+  margin-bottom: 20px;
+  font-size: 4vw;
+}
+
+.calendario {
+  width: 5vw;
+  height: auto;
+  vertical-align: middle;
+}
+
+/* Painel de contagem */
+.painel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.bloco {
+  background: rgba(0,0,0,0.4);
+  padding: 15px;
+  border-radius: 15px;
+  min-width: 80px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.numero {
+  font-size: 4vw;
+  color: #ff46c1;
+  text-shadow: 0 0 10px #730f8b;
+}
+
+/* Corações flutuantes */
+.heart {
+  position: absolute;
+  color: rgba(255,255,255,0.6);
+  animation: subir 15s linear infinite;
+}
+
+@keyframes subir {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-300vh) scale(1.2); opacity: 0; }
+}
+
+/* Coração pulsante centralizado e responsivo */
+:root {
+  --tamanho: 5vw;
+}
+
+.heart2 {
+  position: relative;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%) rotate(-45deg);
+  width: var(--tamanho);
+  height: var(--tamanho);
+  background: #ff2d75;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: bater 1s infinite;
+  box-shadow: 0 0 40px #ff2d75;
+}
+
+.heart2::before,
+.heart2::after {
+  content: "";
+  position: absolute;
+  width: var(--tamanho);
+  height: var(--tamanho);
+  background: #ff2d75;
+  border-radius: 50%;
+}
+
+.heart2::before { top: calc(var(--tamanho)/-2); left: 0; }
+.heart2::after { left: calc(var(--tamanho)/2); top: 0; }
+
+@keyframes bater {
+  0% { transform: rotate(-45deg) scale(1); }
+  25% { transform: rotate(-45deg) scale(1.1); }
+  40% { transform: rotate(-45deg) scale(1); }
+  60% { transform: rotate(-45deg) scale(1.15); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* Seção Nossa Música e História */
+.info-container, .historia {
+  margin: 50px auto;
+  padding: 15px;
+  max-width: 90%;
+  border-radius: 12px;
+  text-align: center;
+  background-color: #530046;
+  border: 3px solid rgb(228, 74, 207);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-container button {
+  padding: 10px 20px;
+  font-size: 4vw;
+  background-color: #ff6b81;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.info-container button:hover {
+  background-color: #ff4757;
+}
+
+/* Player do Spotify */
+#player iframe {
+  width: 90%;
+  height: 250px;
+}
+
+/* Carrossel */
+.carousel-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.carousel {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  background-color: #fff;
+}
+
+.carousel-track-container {
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.carousel-slide {
+  min-width: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  display: block;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Botões do carrossel */
+button.prev, button.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+button.prev { left: 5px; }
+button.next { right: 5px; }
+
+/* Indicadores e contador */
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.carousel-indicators button {
+  width: 15px;
+  height: 15px;
+  font-size: 10px;
+}
+
+.carousel-indicators button.active {
+  background-color: #333;
+  color: #fff;
+}
+
+.carousel-counter {
+  text-align: center;
+  font-weight: bold;
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .titulo { font-size: 10vw; }
+  h3 { font-size: 5vw; }
+  .numero { font-size: 5vw; }
+  .info-container button { font-size: 4.5vw; padding: 8px 15px; }
+  :root { --tamanho: 7vw; } /* coração pulsante maior */
+}
+
+@media (max-width: 768px) {
+  .titulo { font-size: 12vw; }
+  h3 { font-size: 6vw; }
+  .numero { font-size: 6vw; }
+  .painel { gap: 5px; }
+  .info-container, .historia { padding: 12px; }
+  #player iframe { height: 220px; }
+  :root { --tamanho: 9vw; } /* coração pulsante maior */
+}
+
+@media (max-width: 480px) {
+  .titulo { font-size: 14vw; }
+  h3 { font-size: 7vw; }
+  .numero { font-size: 7vw; }
+  .painel { gap: 3px; }
+  .info-container, .historia { padding: 10px; }
+  #player iframe { height: 200px; }
+  .carousel { max-width: 95%; }
+  :root { --tamanho: 12vw; } /* coração pulsante maior em celulares */
+  .heart { font-size: calc(10px + 2vw); }
+}
